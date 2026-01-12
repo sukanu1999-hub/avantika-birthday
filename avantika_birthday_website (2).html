@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Avantika ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(120deg,#ff9a9e,#fad0c4);height:100vh;overflow:hidden;text-align:center;color:#fff}
+button{padding:12px 25px;border:none;border-radius:30px;background:#ff4081;color:white;font-size:16px;cursor:pointer}
+.hidden{display:none}
+#musicBtn{position:fixed;top:15px;right:15px;z-index:99}
+
+#intro{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.title{font-size:2.5rem;animation:glow 2s infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 10px #fff}50%{text-shadow:0 0 30px #ffeb3b}}
+#nicknames span{display:block;font-size:1.8rem;margin-top:10px;animation:fadeUp 1s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+#cakeSection{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.cake{width:240px;height:160px;margin:20px auto;position:relative}
+.cake-layer{position:absolute;width:100%;border-radius:20px}
+.layer1{bottom:0;height:60px;background:#ff9f43}
+.layer2{bottom:60px;height:50px;background:#ff6f91}
+.layer3{bottom:110px;height:40px;background:#fff}
+.candles{position:absolute;top:-35px;width:100%}
+.flame{display:inline-block;width:15px;height:25px;background:orange;border-radius:50%;margin:0 10px;animation:flicker .3s infinite}
+@keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(.7)}}
+
+.confetti{position:fixed;width:8px;height:8px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg);opacity:0}}
+
+#message,#loveNote{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#ff4081;padding:25px;border-radius:20px;width:85%}
+
+canvas{position:fixed;top:0;left:0}
+#resetBtn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_29b6e63c8f.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn">🔊 Music</button>
+
+<section id="intro">
+<h1 class="title">🎉 Happy Birthday Avantika 🎉</h1>
+<div id="nicknames"></div>
+<br>
+<button onclick="startCelebration()">Start Surprise 🎁</button>
+</section>
+
+<section id="cakeSection" class="hidden">
+<h2>Make a Wish 🎂</h2>
+<div class="cake">
+  <div class="cake-layer layer1"></div>
+  <div class="cake-layer layer2"></div>
+  <div class="cake-layer layer3"></div>
+  <div class="candles">
+    <span class="flame"></span>
+    <span class="flame"></span>
+    <span class="flame"></span>
+  </div>
+</div>
+<button onclick="blowCandles()">Blow Candles 🎂</button>
+</section>
+
+<div id="message" class="hidden">
+<h2>❤️ Happy Birthday My Love ❤️</h2>
+<p>You are my everything Avantika.<br>I love you forever 💕</p>
+<br>
+<button onclick="startFireworks()">Final Surprise 🎆</button>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<div id="loveNote" class="hidden">
+<p>Avantika, today is not just your birthday, it is a celebration of the most beautiful soul I know. From your smile that lights up my darkest days to your voice that feels like home, everything about you makes my life brighter. You are my Tikki, my Bebo, my Baby, my Pillu — my safe place and my biggest blessing. Every moment with you feels magical, and every dream feels possible because you are by my side. I promise to stand with you in every laugh, every tear, and every step of our journey. Thank you for being you, for loving me, and for making my world so full of love. Happy Birthday my love — today and always, my heart is yours. ❤️</p>
+</div>
+
+<button id="resetBtn" class="hidden" onclick="location.reload()">🔁 Play Again</button>
+
+<script>
+// Nicknames animation
+const names=["Tikki","Bebo","Baby","Pillu"];
+names.forEach((n,i)=>setTimeout(()=>{
+  const s=document.createElement('span');
+  s.innerText=n;
+  document.getElementById('nicknames').appendChild(s);
+},i*700));
+
+// Music control
+const music=document.getElementById('music');
+document.getElementById('musicBtn').onclick=()=>{
+  if(music.paused){music.play();}else{music.pause();}
+};
+
+// Navigation functions
+function startCelebration(){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('cakeSection').classList.remove('hidden');
+}
+
+function blowCandles(){
+  document.querySelectorAll('.flame').forEach(f=>f.style.display='none');
+  launchConfetti();
+  document.getElementById('cakeSection').classList.add('hidden');
+  document.getElementById('message').classList.remove('hidden');
+}
+
+function startFireworks(){
+  document.getElementById('message').classList.add('hidden');
+  document.getElementById('loveNote').classList.remove('hidden');
+  document.getElementById('resetBtn').classList.remove('hidden');
+  fireworks(6000);
+}
+
+// Confetti
+function launchConfetti(){
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+// Fireworks
+function fireworks(duration){
+  const canvas=document.getElementById('fireworks');
+  const ctx=canvas.getContext('2d');
+  canvas.width=innerWidth;canvas.height=innerHeight;
+  let particles=[];
+  const start=Date.now();
+
+  function spawn(){
+    for(let i=0;i<120;i++){
+      particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height/2,
+        dx:Math.random()*8-4,
+        dy:Math.random()*8-4,
+        life:100
+      });
+    }
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+      ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+      ctx.fillRect(p.x,p.y,3,3);
+      p.x+=p.dx;p.y+=p.dy;p.life--;
+      if(p.life<=0)particles.splice(i,1);
+    });
+    if(Date.now()-start<duration){
+      if(particles.length<200)spawn();
+      requestAnimationFrame(animate);
+    }
+  }
+  spawn();animate();
+}
+</script>
+</body>
+</html>
